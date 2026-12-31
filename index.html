@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=76b62fe7-a12c-4b7d-8721-f7df6917ecaf
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="description" content="Acadex — SUMAS coursework resources, class notes, and CBT practice.">
+    <title>Acadex | SUMAS Academic Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <script type="module" src="assets/js/auth.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Acadex home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span><span class="brand-name">Acadex</span><span class="brand-school">SUMAS Academic Portal</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="term-label"><span class="status-dot" aria-hidden="true"></span> Academic workspace</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="storage-alert" class="storage-alert" role="alert" hidden></div>
+    <main id="main-content" class="page-shell">
+      <section id="auth-view" class="auth-view" aria-labelledby="auth-heading">
+        <div class="auth-intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR SUMAS STUDY SPACE</div>
+          <h1 id="auth-heading">A better way to<br><span>study together.</span></h1>
+          <p>Access coursework, share class notes, and build confidence with focused CBT practice.</p>
+          <div class="auth-proof"><span class="proof-icon" aria-hidden="true">✓</span><span>Made for the SUMAS learning community</span></div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-card-heading">
+            <div><p class="card-overline">WELCOME TO ACADEX</p><h2 id="form-title">Sign in to your account</h2></div>
+            <span class="secure-mark" aria-label="Local demo account">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3m-11 0h12v10H6V10Zm6 4v2"></path></svg>
+            </span>
+          </div>
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button id="login-tab" class="auth-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="auth-form">Sign in</button>
+            <button id="register-tab" class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="auth-form">Create account</button>
+          </div>
+          <form id="auth-form" novalidate>
+            <div id="register-fields" class="register-fields" hidden>
+              <div class="field"><label for="full-name">Full name</label><input id="full-name" name="fullName" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Ada Okafor"></div>
+              <div class="field"><label for="username">Unique username</label><input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" placeholder="ada_bch" aria-describedby="username-hint"><small id="username-hint" class="field-hint">3–20 lowercase letters, numbers, or underscores. You will appear as @username.</small></div>
+              <div class="field"><label for="phone-number">Nigerian phone number</label><input id="phone-number" name="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08012345678 or +2348012345678" aria-describedby="phone-number-hint"><small id="phone-number-hint" class="field-hint">Used for contact only according to your phone visibility settings.</small></div>
+              <div id="academic-registration-fields">
+              <div class="field"><label for="faculty">Faculty</label><select id="faculty" name="faculty"><option value="">Select Faculty</option></select></div>
+              <div class="field"><label for="department">Department</label><select id="department" name="department" disabled><option value="">Select Department</option></select></div>
+              <div class="field-row">
+                <div class="field"><label for="level">Current level</label><select id="level" name="level"><option value="">Select Level</option></select></div>
+                <div class="field"><label for="role">Portal role</label><select id="role" name="role"></select></div>
+              </div>
+              </div>
+            </div>
+            <div class="field"><label for="email">University email</label><div class="input-with-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@sumas.edu.ng" required>
+            </div></div>
+            <div class="field"><div class="label-row"><label for="password">Password</label><span id="password-hint" class="field-hint" hidden>At least 8 characters</span></div>
+              <div class="input-with-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"></path></svg>
+                <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" required>
+                <button id="password-visibility" class="password-visibility" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+            <p id="auth-message" class="form-message" role="alert" aria-live="polite"></p>
+            <button id="auth-submit" class="primary-button" type="submit"><span>Sign in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></button>
+          </form>
+          <div class="auth-divider"><span>or try Acadex</span></div>
+          <button id="demo-login" class="demo-button" type="button">
+            <span class="demo-avatar" aria-hidden="true">S</span>
+            <span class="demo-copy"><strong>Demo quick-login</strong><small>Explore with a sample student account</small></span>
+            <svg class="demo-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </button>
+          <p class="local-note">Demo accounts are stored only in this browser.</p>
+          <button id="public-complaint-button" class="text-button public-complaint-button" type="button">Report / Contact Admin</button>
+        </div>
+      </section>
+
+      <section id="owner-access-view" class="owner-access-view" aria-labelledby="owner-access-heading" hidden>
+        <div class="owner-access-card">
+          <p class="card-overline">RESTRICTED OWNER ROUTE</p>
+          <h1 id="owner-access-heading">Supreme Owner Access</h1>
+          <p id="owner-access-description" class="muted-copy"></p>
+          <form id="owner-auth-form" autocomplete="off" novalidate>
+            <div id="owner-setup-fields" hidden>
+              <div class="field"><label for="owner-setup-name">Owner display name</label><input id="owner-setup-name" type="text" maxlength="80" autocomplete="name"></div>
+              <div class="field"><label for="owner-setup-email">Owner email</label><input id="owner-setup-email" type="email" maxlength="254" autocomplete="email" required></div>
+              <div class="field"><label for="owner-setup-passkey">Create Supreme Owner Passkey</label><input id="owner-setup-passkey" type="password" maxlength="128" minlength="12" autocomplete="new-password" required></div>
+              <div class="field"><label for="owner-setup-confirm">Confirm passkey</label><input id="owner-setup-confirm" type="password" maxlength="128" minlength="12" autocomplete="new-password" required></div>
+            </div>
+            <div id="owner-signin-fields" hidden>
+              <div class="field"><label for="owner-signin-email">Owner email</label><input id="owner-signin-email" type="email" maxlength="254" autocomplete="off" required></div>
+              <div class="field"><label for="owner-signin-passkey">Supreme Owner Passkey</label><input id="owner-signin-passkey" type="password" maxlength="128" autocomplete="new-password" required></div>
+            </div>
+            <p id="owner-auth-message" class="form-message" role="alert" aria-live="polite"></p>
+            <button id="owner-auth-submit" class="primary-button" type="submit">Owner Sign-In</button>
+          </form>
+          <a class="text-button" href="#overview" id="owner-access-exit">Return to Acadex</a>
+        </div>
+      </section>
+
+      <section id="suspension-view" class="suspension-view" aria-labelledby="suspension-heading" hidden>
+        <article class="suspension-card">
+          <p class="card-overline">TEMPORARY ACADEMIC ACCESS SUSPENSION</p>
+          <h1 id="suspension-heading">Access temporarily restricted</h1>
+          <p id="suspension-scope" class="suspension-scope"></p>
+          <p id="suspension-notice" class="suspension-notice"></p>
+          <div class="suspension-actions">
+            <button id="suspension-appeal-button" class="primary-button" type="button">Submit suspension appeal</button>
+            <button id="suspension-logout-button" class="secondary-button" type="button">Log out</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="dashboard-view" class="dashboard-view" hidden>
+        <aside class="sidebar" aria-label="Main navigation">
+          <p class="sidebar-label">ACADEMIC WORKSPACE</p>
+          <nav id="primary-navigation" class="sidebar-nav">
+            <a class="sidebar-link is-current" href="#overview" data-page-link="overview" aria-current="page"><span class="nav-icon">▦</span>Overview</a>
+            <a class="sidebar-link" href="#resources" data-page-link="resources"><span class="nav-icon">▤</span>Past Questions</a>
+            <a class="sidebar-link" href="#notes" data-page-link="notes"><span class="nav-icon">▧</span>Class Notes</a>
+            <a class="sidebar-link" href="#library" data-page-link="library"><span class="nav-icon">▣</span>E-Books Library</a>
+            <a class="sidebar-link" href="#cbt" data-page-link="cbt"><span class="nav-icon">✓</span>Timed CBT</a>
+            <a class="sidebar-link" href="#chat" data-page-link="chat"><span class="nav-icon">✉</span>Study Chat <span id="chat-flag-count" class="nav-count" hidden>0</span></a>
+            <a class="sidebar-link" href="#saved" data-page-link="saved"><span class="nav-icon">☆</span>Bookmarks <span id="bookmark-count" class="nav-count">0</span></a>
+            <a class="sidebar-link" href="#results" data-page-link="results"><span class="nav-icon">◷</span>Quiz Results</a>
+            <a class="sidebar-link" href="#profile" data-page-link="profile"><span class="nav-icon">◉</span>My Profile</a>
+            <a class="sidebar-link" href="#complaints" data-page-link="complaints"><span class="nav-icon">✉</span>Report / Contact Admin</a>
+            <a id="admin-nav-link" class="sidebar-link" href="#owner-panel" data-page-link="owner-panel" hidden><span class="nav-icon">◆</span>Owner Access Panel <span id="owner-escalation-badge" class="nav-count" hidden>0</span></a>
+          </nav>
+          <div class="sidebar-foot"><span class="sidebar-foot-icon" aria-hidden="true">i</span><span>Local coursework prototype. Always verify course material with your lecturer.</span></div>
+        </aside>
+
+        <div class="dashboard-main">
+          <div class="dashboard-topline">
+            <nav class="breadcrumbs" aria-label="Breadcrumb"><span>Acadex</span><span aria-hidden="true">/</span><strong id="current-page-title">Overview</strong></nav>
+            <div class="profile-actions"><span id="active-profile" class="profile-chip"></span>
+              <button id="logout-button" class="logout-button" type="button" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"></path></svg><span>Log out</span></button>
+            </div>
+          </div>
+          <div id="leadership-status" class="leadership-status" role="status" hidden><strong>Leadership verification</strong><span id="leadership-status-text"></span></div>
+
+          <section class="page-panel" data-page-panel="overview" aria-labelledby="dashboard-heading">
+            <section id="overview" class="welcome-panel">
+              <div class="welcome-copy">
+                <p class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> SUMAS STUDENT DASHBOARD</p>
+                <h1 id="dashboard-heading">Welcome back, <span id="welcome-name">Student</span></h1>
+                <p>Your academic journey, organized in one place.</p>
+              </div>
+              <div class="welcome-symbol" aria-hidden="true"><span class="symbol-ring"></span><span class="symbol-letter">A</span></div>
+              <div class="welcome-meta"><span id="welcome-faculty"></span><span class="meta-separator"></span><span id="welcome-department"></span><span class="meta-separator"></span><span id="welcome-level"></span></div>
+            </section>
+            <div class="summary-grid">
+              <article class="summary-card"><span class="summary-icon">▤</span><span class="summary-label">Study resources</span><strong id="summary-resource-count">0</strong><small>Questions, notes &amp; references</small></article>
+              <article class="summary-card"><span class="summary-icon">☆</span><span class="summary-label">Saved for later</span><strong id="summary-bookmark-count">0</strong><small>Your personal bookmarks</small></article>
+              <article class="summary-card"><span class="summary-icon">✓</span><span class="summary-label">CBT attempts</span><strong id="summary-quiz-count">0</strong><small>Completed practice exams</small></article>
+            </div>
+            <div class="section-heading"><div><p class="card-overline">START LEARNING</p><h2>Explore the study hub</h2></div></div>
+            <div class="quick-link-grid">
+              <a class="quick-link-card" href="#resources" data-page-link="resources"><span class="quick-link-icon">▤</span><strong>Past Questions</strong><small>Find practice papers by faculty, department, and level.</small><span class="quick-link-arrow">Open library →</span></a>
+              <a class="quick-link-card" href="#notes" data-page-link="notes"><span class="quick-link-icon">▧</span><strong>Class Notes</strong><small>Read and share missed-class notes and study materials.</small><span class="quick-link-arrow">Open notes →</span></a>
+              <a class="quick-link-card" href="#cbt" data-page-link="cbt"><span class="quick-link-icon">✓</span><strong>Timed CBT</strong><small>Practise with a countdown, navigator, and answer review.</small><span class="quick-link-arrow">Start practice →</span></a>
+            </div>
+            <div class="section-heading catalogue-heading"><div><p class="card-overline">ACADEMIC CATALOGUE</p><h2>Available course banks</h2></div><span id="course-count" class="course-count"></span></div>
+            <div id="course-grid" class="course-grid"></div>
+          </section>
+
+          <section class="page-panel" data-page-panel="resources" aria-labelledby="resources-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">STUDY LIBRARY</p><h1 id="resources-heading">Past questions</h1><p>Search SUMAS revision papers and course question banks.</p></div></div>
+            <div class="filter-panel">
+              <div class="filter-search field"><label for="resource-search">Search course code or title</label><input id="resource-search" type="search" placeholder="e.g. CSC 201, anatomy, physiology"></div>
+              <div class="filter-grid">
+                <div class="field"><label for="resource-faculty">Faculty</label><select id="resource-faculty"><option value="">Select Faculty (all)</option></select></div>
+                <div class="field"><label for="resource-department">Department</label><select id="resource-department" disabled><option value="">Select Department</option></select></div>
+                <div class="field"><label for="resource-level">Level</label><select id="resource-level"><option value="">All Levels</option></select></div>
+                <div class="field"><label for="resource-semester">Semester</label><select id="resource-semester"><option value="">All Semesters</option><option>1st</option><option>2nd</option></select></div>
+              </div>
+              <div class="filter-actions"><span id="resource-result-count" class="result-count"></span><button class="text-button" type="button" data-clear-filters="resources">Clear filters</button></div>
+            </div>
+            <div id="resource-grid" class="resource-grid" aria-live="polite"></div>
+          </section>
+
+          <section class="page-panel" data-page-panel="notes" aria-labelledby="notes-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">SHARED BY THE SUMAS COMMUNITY</p><h1 id="notes-heading">Class notes &amp; study materials</h1><p>Read notes, missed-class summaries, and peer learning resources.</p></div></div>
+            <section id="note-publish-panel" class="publish-panel" aria-labelledby="publish-heading">
+              <div class="publish-heading"><div><p class="card-overline">OPEN SUMAS RESOURCE SHARING</p><h2 id="publish-heading">Share a study resource</h2><p>All registered students can contribute past questions, class notes, videos, and e-books.</p></div></div>
+              <form id="resource-upload-form" novalidate>
+                <div class="filter-grid publish-fields">
+                  <div class="field"><label for="upload-type">Resource type</label><select id="upload-type" required><option value="past-question">Past Questions</option><option value="lecture-note">Class Notes</option><option value="study-video">Study Video</option><option value="ebook">E-Book</option></select></div>
+                  <div class="field"><label for="upload-faculty">Faculty</label><select id="upload-faculty" required><option value="">Select Faculty</option></select></div>
+                  <div class="field"><label for="upload-department">Department</label><select id="upload-department" required disabled><option value="">Select Department</option></select></div>
+                  <div class="field"><label for="upload-level">Level</label><select id="upload-level" required><option value="">Select Level</option></select></div>
+                  <div class="field"><label for="upload-course-code">Course code</label><input id="upload-course-code" type="text" maxlength="20" placeholder="e.g. CSC 201" required></div>
+                  <div class="field field-span-two"><label for="upload-title">Resource title</label><input id="upload-title" type="text" maxlength="120" placeholder="e.g. Week 4 — Data Structures" required></div>
+                </div>
+                <div class="field"><label for="upload-url">Open resource URL <span id="upload-url-hint" class="field-hint">Optional for written materials; required for videos and e-books unless an e-book file is attached.</span></label><input id="upload-url" type="url" inputmode="url" maxlength="500" placeholder="https://..."></div>
+                <div class="field" id="ebook-file-field" hidden><label for="upload-file">Attach a resource file (PDF, EPUB, text, video, or common document; max 50 MB)</label><input id="upload-file" type="file" accept=".pdf,.epub,.txt,.doc,.docx,.ppt,.pptx,.mp4,.webm,application/pdf,application/epub+zip,text/plain,video/mp4,video/webm"></div>
+                <div id="upload-text-field" class="field"><label for="upload-content">Summary, questions, or resource description</label><textarea id="upload-content" rows="5" maxlength="12000" placeholder="Add the question set, class summary, or a short resource description." required></textarea></div>
+                <div id="upload-rich-field" class="field" hidden><label id="upload-rich-label">Formatted class notes or missed-class summary</label><div class="format-toolbar" role="toolbar" aria-label="Note formatting"><button type="button" data-upload-format="bold" aria-label="Bold"><strong>B</strong></button><button type="button" data-upload-format="italic" aria-label="Italic"><em>I</em></button><button type="button" data-upload-format="insertUnorderedList" aria-label="Bulleted list">• List</button><button type="button" data-upload-format="formatBlock" data-upload-format-value="h2" aria-label="Heading">Heading</button><button type="button" data-upload-format="removeFormat" aria-label="Remove formatting">Clear format</button></div><div id="upload-rich-content" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="upload-rich-label" data-placeholder="Paste or type formatted lecture notes here."></div></div>
+                <div class="publish-footer"><p id="resource-upload-message" class="form-message" role="alert" aria-live="polite"></p><button id="resource-upload-submit" class="primary-button compact-button" type="submit">Share resource</button></div>
+              </form>
+            </section>
+            <div class="section-heading notes-list-heading"><div><p class="card-overline">CLASS LIBRARY</p><h2>Published notes</h2></div></div>
+            <div class="filter-panel compact-filter">
+              <div class="filter-search field"><label for="notes-search">Search notes or course code</label><input id="notes-search" type="search" placeholder="Search published material"></div>
+              <div class="filter-grid">
+                <div class="field"><label for="notes-faculty">Faculty</label><select id="notes-faculty"><option value="">Select Faculty (all)</option></select></div>
+                <div class="field"><label for="notes-department">Department</label><select id="notes-department" disabled><option value="">Select Department</option></select></div>
+                <div class="field"><label for="notes-level">Level</label><select id="notes-level"><option value="">All Levels</option></select></div>
+              </div>
+              <div class="filter-actions"><span id="notes-result-count" class="result-count"></span><button class="text-button" type="button" data-clear-filters="notes">Clear filters</button></div>
+            </div>
+            <div id="notes-grid" class="resource-grid" aria-live="polite"></div>
+          </section>
+
+          <section class="page-panel" data-page-panel="library" aria-labelledby="library-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">OPEN-ACCESS &amp; STUDENT-SHARED REFERENCES</p><h1 id="library-heading">E-Books Library &amp; Study Videos</h1><p>Browse curated open-access textbooks and resources shared by the SUMAS community.</p></div></div>
+            <div class="resource-tabs" role="tablist" aria-label="Open resource type">
+              <button class="resource-tab is-active" type="button" role="tab" aria-selected="true" data-library-type="ebook">E-Books Library</button>
+              <button class="resource-tab" type="button" role="tab" aria-selected="false" data-library-type="study-video">Study Videos</button>
+            </div>
+            <div class="filter-panel compact-filter">
+              <div class="filter-search field"><label for="library-search">Search resources or course code</label><input id="library-search" type="search" placeholder="Search e-books and videos"></div>
+              <div class="filter-grid">
+                <div class="field"><label for="library-faculty">Faculty</label><select id="library-faculty"><option value="">Select Faculty (all)</option></select></div>
+                <div class="field"><label for="library-department">Department</label><select id="library-department" disabled><option value="">Select Department</option></select></div>
+                <div class="field"><label for="library-level">Level</label><select id="library-level"><option value="">All Levels</option></select></div>
+              </div>
+              <div class="filter-actions"><span id="library-result-count" class="result-count"></span><button class="text-button" type="button" data-clear-filters="library">Clear filters</button></div>
+            </div>
+            <div id="library-grid" class="resource-grid" aria-live="polite"></div>
+          </section>
+
+          <section class="page-panel" data-page-panel="chat" aria-labelledby="chat-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">SUMAS PEER LEARNING</p><h1 id="chat-heading">Acadex Study Chat</h1><p>Ask course questions, coordinate study groups, and share learning pointers.</p></div></div>
+            <div class="chat-rules" role="note"><strong>Academic use only</strong><span>Strictly for academic purposes, study questions, and note sharing.</span></div>
+            <div id="chat-feedback" class="chat-feedback" role="status" aria-live="polite"></div>
+            <section id="chat-notifications" class="chat-notifications" aria-label="Academic notifications" hidden></section>
+            <div class="chat-shell">
+              <aside class="chat-sidebar" aria-label="Chat channels and peers">
+                <nav aria-labelledby="chat-rooms-heading">
+                  <h2 id="chat-rooms-heading" class="chat-section-label">ACADEMIC GROUP CHATS</h2>
+                  <button id="chat-group-back" class="chat-thread-button chat-group-back" type="button" hidden>Back to Campus &amp; Faculties</button>
+                  <p id="chat-room-feedback" class="chat-feedback" role="alert"></p>
+                  <div id="chat-group-list" class="chat-group-list"></div>
+                </nav>
+                <div class="chat-peer-heading"><p class="chat-section-label">FIND CLASSMATES</p><span>Search by unique @username</span></div>
+                <label class="sr-only" for="username-search">Search students by username</label>
+                <input id="username-search" class="username-search" type="search" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@username">
+                <p id="username-search-feedback" class="username-search-feedback" role="status" aria-live="polite"></p>
+                <div id="username-search-results" class="username-search-results" aria-live="polite"></div>
+                <section class="kindred-section" aria-labelledby="kindred-heading">
+                  <h3 id="kindred-heading" class="chat-section-label">KINDRED FRIENDS</h3>
+                  <div id="kindred-friends-list" class="kindred-friends-list"></div>
+                </section>
+                <div class="chat-peer-heading"><p class="chat-section-label">RECENT DIRECT MESSAGES</p><span>Private conversations</span></div>
+                <div id="direct-thread-list" class="direct-thread-list"></div>
+              </aside>
+              <section class="chat-conversation" aria-label="Selected conversation">
+                <header class="chat-conversation-header"><div><p class="chat-section-label">CURRENT THREAD</p><h2 id="chat-thread-title">SUMAS Whole-School Hall</h2></div><span id="chat-thread-kind" class="thread-kind">WHOLE SCHOOL</span></header>
+                <section id="role-claim-polls" class="role-claim-polls" aria-label="Leadership verification polls"></section>
+                <section id="department-tools" class="department-tools" hidden>
+                  <div class="department-tool-tabs" role="tablist" aria-label="Department Lounge tools">
+                    <button id="directory-tab" class="secondary-button" type="button" role="tab" aria-selected="true">Find Classmates</button>
+                    <button id="roster-upload-tab" class="secondary-button" type="button" role="tab" aria-selected="false" hidden>Upload Class List</button>
+                  </div>
+                  <section id="class-directory-panel" class="class-directory-panel" role="tabpanel">
+                    <div class="directory-filter-pills" role="group" aria-label="Filter accepted classmates">
+                      <button class="directory-filter is-active" data-directory-filter="level" type="button">My Level</button>
+                      <button class="directory-filter" data-directory-filter="department" type="button">All Department Levels</button>
+                      <button class="directory-filter" data-directory-filter="faculty" type="button">All Accepted Students in Faculty</button>
+                    </div>
+                    <div id="class-directory" class="class-directory" aria-live="polite"></div>
+                  </section>
+                  <form id="class-roster-form" class="class-roster-form" hidden>
+                    <div class="field"><label for="roster-level">Class level</label><select id="roster-level" required></select><small id="roster-scope-hint" class="field-hint"></small></div>
+                    <div class="field"><label for="roster-names">Student full names (one per line)</label><textarea id="roster-names" rows="6" maxlength="10000" placeholder="Ada Okafor&#10;Chidi Nwosu" required></textarea><small class="field-hint">Only matched students receive an opt-in invitation. Unmatched names are retained until those students register.</small></div>
+                    <p id="roster-upload-message" class="form-message" role="status" aria-live="polite"></p>
+                    <button class="primary-button compact-button" type="submit">Upload Class List</button>
+                  </form>
+                </section>
+                <section id="pinned-message-banner" class="pinned-message-banner" aria-label="Pinned message" hidden></section>
+                <section id="urgent-chat-alerts" class="urgent-chat-alerts" aria-label="Urgent academic alerts"></section>
+                <ol id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></ol>
+                <form id="chat-form" class="chat-composer">
+                  <label class="sr-only" for="chat-message-input">Write an academic message</label>
+                  <textarea id="chat-message-input" rows="2" maxlength="1200" placeholder="Share a study question or note pointer…" required></textarea>
+                  <div class="chat-composer-tools">
+                    <button id="emoji-picker-toggle" class="secondary-button" type="button" aria-expanded="false" aria-controls="emoji-picker">😊 Reactions</button>
+                    <button id="course-rep-bell" class="chat-bell-button course-rep-bell" type="button" aria-pressed="false" hidden title="Send a department-wide urgent academic alert">🔔 @everyone</button>
+                    <button id="faculty-head-bell" class="chat-bell-button faculty-head-bell" type="button" aria-pressed="false" hidden title="Send a faculty-wide urgent academic alert">🔔 Faculty alert</button>
+                    <div id="emoji-picker" class="emoji-picker" role="group" aria-label="Emoji and academic reactions" hidden></div>
+                  </div>
+                  <div class="chat-composer-footer"><span>Keep messages respectful and course-focused.</span><button id="send-chat-message" class="primary-button compact-button" type="submit">Send message</button></div>
+                </form>
+              </section>
+            </div>
+          </section>
+
+          <section class="page-panel" data-page-panel="cbt" aria-labelledby="cbt-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">EXAM SIMULATOR</p><h1 id="cbt-heading">Timed CBT practice</h1><p>Choose your course, answer at your own pace, then review every explanation.</p></div></div>
+            <div id="cbt-setup" class="cbt-setup">
+              <div class="filter-panel">
+                <div class="filter-grid">
+                  <div class="field"><label for="cbt-faculty">Faculty</label><select id="cbt-faculty"><option value="">Select Faculty (all)</option></select></div>
+                  <div class="field"><label for="cbt-department">Department</label><select id="cbt-department" disabled><option value="">Select Department</option></select></div>
+                  <div class="field"><label for="cbt-level">Level</label><select id="cbt-level"><option value="">All Levels</option></select></div>
+                  <div class="field"><label for="cbt-course">Course</label><select id="cbt-course"><option value="">Select a course</option></select></div>
+                </div>
+                <div class="filter-grid cbt-options-grid">
+                  <div class="field"><label for="cbt-time-limit">Exam time limit</label><select id="cbt-time-limit"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="custom">Custom minutes</option></select></div>
+                  <div id="cbt-custom-time-field" class="field" hidden><label for="cbt-custom-time">Custom minutes (1–180)</label><input id="cbt-custom-time" type="number" min="1" max="180" step="1" value="30"></div>
+                  <div class="field"><label for="cbt-question-count">Question count</label><select id="cbt-question-count"><option value="10">10 questions</option><option value="20">20 questions</option><option value="40">40 questions</option><option value="all" selected>All available questions</option></select></div>
+                  <div class="field"><span class="field-label">Mode</span><div class="cbt-mode-toggle" role="group" aria-label="CBT mode"><button class="cbt-mode-button is-active" type="button" data-cbt-mode="exam" aria-pressed="true">Exam Mode</button><button class="cbt-mode-button" type="button" data-cbt-mode="practice" aria-pressed="false">Practice Mode</button></div><small class="field-hint">Exam Mode is timed; Practice Mode is untimed and shows explanations immediately.</small></div>
+                </div>
+                <div class="cbt-start-row"><p id="cbt-course-info" class="muted-copy">Choose a course to see its question count and time limit.</p><button id="start-quiz" class="primary-button compact-button" type="button" disabled>Start timed CBT</button></div>
+              </div>
+              <p class="disclaimer">Question banks are educational practice material and should be checked against current SUMAS teaching materials.</p>
+            </div>
+            <section id="quiz-stage" class="quiz-stage" aria-label="Active CBT" hidden>
+              <div class="quiz-topline"><div><span id="quiz-course-label" class="course-code"></span><h2 id="quiz-title"></h2><span id="quiz-mode-label" class="quiz-mode-label"></span></div><div id="quiz-timer-box" class="timer-box"><span>TIME LEFT</span><strong id="quiz-timer" aria-live="off">30:00</strong></div></div>
+              <div class="quiz-layout">
+                <div class="question-panel">
+                  <div class="question-meta"><span id="question-position"></span><span id="answered-count"></span></div>
+                  <h3 id="question-prompt"></h3>
+                  <div id="question-options" class="question-options"></div>
+                  <p id="practice-explanation" class="practice-explanation" hidden></p>
+                  <div class="question-actions"><button id="question-previous" class="secondary-button" type="button">← Previous</button><button id="question-flag" class="secondary-button" type="button" aria-pressed="false">⚑ Flag for review</button><button id="question-next" class="secondary-button" type="button">Next →</button></div>
+                </div>
+                <aside class="navigator-panel" aria-label="Question navigator"><h3>Questions</h3><p>Choose a number to jump to it.</p><div id="question-grid" class="question-grid"></div><div class="navigator-legend"><span><i class="legend-current"></i>Current</span><span><i class="legend-answered"></i>Answered</span><span><i class="legend-flagged"></i>Flagged</span><span><i class="legend-unanswered"></i>Unanswered</span></div><button id="submit-quiz" class="primary-button compact-button submit-quiz" type="button">Submit exam</button></aside>
+              </div>
+            </section>
+          </section>
+
+          <section class="page-panel" data-page-panel="saved" aria-labelledby="saved-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">YOUR PERSONAL COLLECTION</p><h1 id="saved-heading">Bookmarked resources</h1><p>Saved past questions and class notes for later study.</p></div></div>
+            <div id="saved-grid" class="resource-grid" aria-live="polite"></div>
+          </section>
+
+          <section class="page-panel" data-page-panel="results" aria-labelledby="results-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">YOUR PRACTICE HISTORY</p><h1 id="results-heading">Quiz results</h1><p>Review completed attempts and revisit explanations.</p></div></div>
+            <div id="results-list" class="results-list" aria-live="polite"></div>
+          </section>
+
+          <section class="page-panel" data-page-panel="owner-panel" aria-labelledby="owner-panel-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">SUPREME OWNER CONTROLS</p><h1 id="owner-panel-heading">Owner Access Panel</h1><p>Manage suspensions, student access, chat permissions, owner security, and complaints.</p></div></div>
+            <div id="admin-access-warning" class="admin-access-warning" role="alert" hidden></div>
+            <div class="admin-summary-grid">
+              <article class="summary-card"><span class="summary-icon">⚑</span><span class="summary-label">Flagged messages</span><strong id="admin-flagged-count">0</strong><small>Needs moderator review</small></article>
+              <article class="summary-card"><span class="summary-icon">◉</span><span class="summary-label">Registered accounts</span><strong id="admin-user-count">0</strong><small>Local browser profiles</small></article>
+              <article class="summary-card"><span class="summary-icon">⛨</span><span class="summary-label">Restricted accounts</span><strong id="admin-blocked-count">0</strong><small>Blocked or chat-muted</small></article>
+            </div>
+            <section class="admin-section" aria-labelledby="owner-escalations-heading">
+              <div class="section-heading"><div><p class="card-overline">OWNER REVIEW QUEUE</p><h2 id="owner-escalations-heading">Moderator &amp; Leadership Escalations</h2><p>Review moderator block thresholds, leadership objections, and peer reports.</p></div></div>
+              <div id="owner-escalation-list" class="owner-escalation-list" aria-live="polite"></div>
+            </section>
+            <section class="admin-section" aria-labelledby="leadership-claims-heading">
+              <div class="section-heading"><div><p class="card-overline">PEER-VERIFIED ROLES</p><h2 id="leadership-claims-heading">Leadership Management</h2><p>Review Course Rep and Faculty Head polls, resolve disputes, revoke roles, or reassign a scope to a rightful student.</p></div></div>
+              <p id="owner-role-claims-message" class="form-message" role="status" aria-live="polite"></p>
+              <div id="owner-role-claims-list" class="owner-role-claims-list" aria-live="polite"></div>
+            </section>
+            <section class="admin-section owner-security-section" aria-labelledby="owner-security-heading">
+              <div class="section-heading"><div><p class="card-overline">OWNER SECURITY SETTINGS</p><h2 id="owner-security-heading">Change Owner Email or Passkey</h2></div></div>
+              <form id="owner-security-form" class="filter-panel owner-security-form" novalidate>
+                <div class="field"><label for="owner-security-email">Current Owner email</label><input id="owner-security-email" type="email" disabled></div>
+                <div class="field"><label for="owner-new-email">New Owner email</label><input id="owner-new-email" type="email" maxlength="254" autocomplete="email" placeholder="Leave blank to keep current"></div>
+                <div class="field"><label for="owner-current-passkey">Current Supreme Owner Passkey</label><input id="owner-current-passkey" type="password" maxlength="128" autocomplete="current-password" required></div>
+                <div class="field"><label for="owner-new-passkey">New Supreme Owner Passkey</label><input id="owner-new-passkey" type="password" maxlength="128" minlength="12" autocomplete="new-password" placeholder="Leave blank to keep current"></div>
+                <div class="field"><label for="owner-new-passkey-confirm">Confirm new passkey</label><input id="owner-new-passkey-confirm" type="password" maxlength="128" minlength="12" autocomplete="new-password"></div>
+                <p id="owner-security-message" class="form-message field-span-two" role="alert" aria-live="polite"></p>
+                <button class="primary-button compact-button" type="submit">Save Owner Security Settings</button>
+              </form>
+            </section>
+            <section class="admin-section owner-support-phone-section" aria-labelledby="owner-support-phone-heading">
+              <div class="section-heading"><div><p class="card-overline">STUDENT SUPPORT</p><h2 id="owner-support-phone-heading">Supreme Owner Support Phone Number</h2><p>Students can use this number for urgent support. Enter a Nigerian mobile number; leave blank and save to remove it.</p></div></div>
+              <form id="owner-support-phone-form" class="filter-panel owner-support-phone-form" novalidate>
+                <div class="field"><label for="owner-support-phone">Support phone number</label><input id="owner-support-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08012345678 or +2348012345678"></div>
+                <p id="owner-support-phone-message" class="form-message field-span-two" role="status" aria-live="polite"></p>
+                <button class="primary-button compact-button" type="submit">Save Support Number</button>
+              </form>
+            </section>
+            <section class="admin-section demo-seed-section" aria-labelledby="demo-seed-heading">
+              <div class="section-heading"><div><p class="card-overline">PRE-LAUNCH CLEANUP</p><h2 id="demo-seed-heading">Demo Seed Data</h2><p>Removes the Acadex Demo quick-login account and its chat messages only. Owner and other student accounts, course resources, bookmarks, and quiz results are preserved.</p></div></div>
+              <button id="wipe-demo-seed-data" class="secondary-button" type="button">Wipe Demo Seed Data</button>
+              <p id="wipe-demo-seed-message" class="form-message" role="status" aria-live="polite"></p>
+            </section>
+            <section class="admin-section" aria-labelledby="suspensions-heading">
+              <div class="section-heading"><div><p class="card-overline">EXCLUSIVE OWNER CONTROLS</p><h2 id="suspensions-heading">Faculty &amp; Department Suspensions</h2><p>Suspended students see your notice and can submit an appeal. Delegated moderators cannot access these controls.</p></div></div>
+              <form id="suspension-form" class="filter-panel suspension-form" novalidate>
+                <div class="filter-grid">
+                  <div class="field"><label for="suspension-scope-type">Suspension scope</label><select id="suspension-scope-type"><option value="faculty">Entire Faculty</option><option value="department">Single Department</option></select></div>
+                  <div class="field"><label for="suspension-faculty">Faculty</label><select id="suspension-faculty" required><option value="">Select Faculty</option></select></div>
+                  <div id="suspension-department-field" class="field" hidden><label for="suspension-department">Department</label><select id="suspension-department" disabled><option value="">Select Department</option></select></div>
+                  <div class="field field-span-two"><label for="suspension-notice-input">Suspension notice for affected students</label><textarea id="suspension-notice-input" rows="3" maxlength="500" required placeholder="Explain why access is temporarily restricted and what students should do."></textarea></div>
+                </div>
+                <p id="suspension-form-message" class="form-message" role="alert" aria-live="polite"></p>
+                <button class="primary-button compact-button" type="submit">Suspend selected scope</button>
+              </form>
+              <div id="suspension-list" class="suspension-list"></div>
+            </section>
+            <section class="admin-section" aria-labelledby="flagged-heading"><div class="section-heading"><div><p class="card-overline">SMART ACADEMIC FILTER</p><h2 id="flagged-heading">Flagged messages</h2></div></div><div id="admin-flagged-list" class="flagged-list"></div></section>
+            <section class="admin-section" aria-labelledby="users-heading">
+              <div class="section-heading"><div><p class="card-overline">EXCLUSIVE OWNER CONTROLS</p><h2 id="users-heading">Individual &amp; Group Student Access</h2><p>Only the Supreme Owner can block accounts or change delegated permissions.</p></div></div>
+              <div class="filter-panel admin-user-filter"><div class="field"><label for="admin-user-search">Find a student or class rep</label><input id="admin-user-search" type="search" placeholder="Search @username, name, faculty, or department"></div></div>
+              <div class="owner-group-actions"><span id="selected-user-count">0 selected</span><button id="block-selected-users" class="secondary-button" type="button" disabled>Block selected</button><button id="unblock-selected-users" class="secondary-button" type="button" disabled>Unblock selected</button></div>
+              <div class="table-wrap"><table class="user-table"><thead><tr><th scope="col">Select</th><th scope="col">Account</th><th scope="col">Academic scope</th><th scope="col">Account access</th><th scope="col">Moderator permissions</th><th scope="col">Actions</th></tr></thead><tbody id="admin-user-table-body"></tbody></table></div>
+            </section>
+            <section class="admin-section" aria-labelledby="complaint-inbox-heading"><div class="section-heading"><div><p class="card-overline">DIRECT TO THE SUPREME OWNER</p><h2 id="complaint-inbox-heading">Student Complaints Inbox</h2><p>Review academic disputes, block appeals, missing materials, and conduct reports.</p></div></div><section id="owner-support-hotline" class="owner-support-hotline" aria-label="Supreme Owner urgent support" hidden></section><div id="owner-complaints-inbox" class="complaints-list"></div></section>
+          </section>
+
+          <section class="page-panel" data-page-panel="complaints" aria-labelledby="complaints-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">STUDENT SUPPORT DESK</p><h1 id="complaints-heading">Report / Contact Admin</h1><p>Submit a complaint or appeal directly to the Supreme Owner and follow its status.</p></div><button id="new-complaint-button" class="primary-button compact-button" type="button">New complaint</button></div>
+            <section id="student-support-hotline" class="owner-support-hotline" aria-label="Supreme Owner urgent support" hidden></section>
+            <div id="my-complaints-list" class="complaints-list"></div>
+          </section>
+
+          <section class="page-panel" data-page-panel="profile" aria-labelledby="profile-heading" hidden>
+            <div class="page-heading"><div><p class="card-overline">ACCOUNT SETTINGS</p><h1 id="profile-heading">My profile</h1><p>Keep your SUMAS faculty, department, level, and role up to date.</p></div></div>
+            <p id="profile-owner-note" class="permission-message" hidden>Portal Owner uses university-wide scope. Academic profile fields are not required for owner access.</p>
+            <form id="profile-form" class="profile-form" novalidate>
+              <div class="field"><label for="profile-full-name">Full name</label><input id="profile-full-name" type="text" maxlength="80" required></div>
+              <div class="field"><label for="profile-username">Unique username</label><input id="profile-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" aria-describedby="profile-username-hint" required><small id="profile-username-hint" class="field-hint">3–20 lowercase letters, numbers, or underscores. Shown to classmates as @username.</small></div>
+              <div class="field"><label for="profile-phone-number">Nigerian phone number</label><input id="profile-phone-number" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08012345678 or +2348012345678" required></div>
+              <fieldset class="profile-phone-privacy field-span-two"><legend>Phone visibility</legend><label><input id="profile-share-phone-kindred" type="checkbox"> Share my phone with Kindred Friends</label><label><input id="profile-share-phone-publicly" type="checkbox"> Share my phone publicly with classmates</label><small class="field-hint">Public sharing overrides Kindred Friend linking. Your number stays hidden from unlinked classmates otherwise.</small></fieldset>
+              <div class="field"><label for="profile-faculty">Faculty</label><select id="profile-faculty" required><option value="">Select Faculty</option></select></div>
+              <div class="field"><label for="profile-department">Department</label><select id="profile-department" required disabled><option value="">Select Department</option></select></div>
+              <div class="field"><label for="profile-level">Level</label><select id="profile-level" required><option value="">Select Level</option></select></div>
+              <div class="field"><label for="profile-role">Portal role</label><select id="profile-role"></select></div>
+              <div id="profile-role-description" class="role-description profile-role-description" aria-live="polite"></div>
+              <p id="profile-message" class="form-message" role="alert" aria-live="polite"></p>
+              <button class="primary-button compact-button" type="submit">Save profile</button>
+            </form>
+          </section>
+
+          <footer class="dashboard-footer"><span>Acadex <span aria-hidden="true">·</span> State University of Medical and Applied Sciences</span><span>Local coursework prototype</span></footer>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="resource-dialog" class="app-dialog" aria-labelledby="resource-dialog-title">
+      <div class="dialog-header"><div><p id="dialog-resource-type" class="card-overline"></p><h2 id="resource-dialog-title"></h2></div><button class="icon-button dialog-close" type="button" data-close-dialog="resource-dialog" aria-label="Close resource">×</button></div>
+      <p id="resource-dialog-meta" class="dialog-meta"></p>
+      <div id="resource-dialog-content" class="reader-content"></div>
+      <div class="dialog-actions"><button id="dialog-bookmark" class="secondary-button" type="button">☆ Save resource</button><button id="dialog-copy" class="secondary-button" type="button">Copy content</button><button id="dialog-download" class="primary-button compact-button" type="button">Download study sheet</button></div>
+      <p id="dialog-message" class="dialog-message" role="status" aria-live="polite"></p>
+    </dialog>
+
+    <dialog id="quiz-result-dialog" class="app-dialog result-dialog" aria-labelledby="result-title">
+      <div class="dialog-header"><div><p class="card-overline">CBT PERFORMANCE</p><h2 id="result-title">Quiz complete</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog="quiz-result-dialog" aria-label="Close results">×</button></div>
+      <div id="result-summary" class="result-summary"></div>
+      <div id="answer-review" class="answer-review"></div>
+      <div class="dialog-actions"><button id="close-result" class="primary-button compact-button" type="button">Back to CBT</button></div>
+    </dialog>
+
+    <dialog id="pin-message-dialog" class="app-dialog pin-dialog" aria-labelledby="pin-dialog-heading">
+      <form id="pin-message-form">
+        <div class="dialog-header"><div><p class="card-overline">STUDY CHAT</p><h2 id="pin-dialog-heading">Pin message</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog="pin-message-dialog" aria-label="Close pin message dialog">×</button></div>
+        <div class="field"><label for="pin-duration">Pin duration</label><select id="pin-duration"><option value="86400000">24 hours</option><option value="604800000">7 days</option><option value="2592000000">30 days</option></select></div>
+        <p id="pin-message-feedback" class="form-message" role="status" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Pin message</button>
+      </form>
+    </dialog>
+
+    <dialog id="complaint-dialog" class="app-dialog complaint-dialog" aria-labelledby="complaint-dialog-title">
+      <form id="complaint-form" novalidate>
+        <div class="dialog-header"><div><p class="card-overline">STUDENT COMPLAINTS &amp; FEEDBACK DESK</p><h2 id="complaint-dialog-title">Report / Contact Admin</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog="complaint-dialog" aria-label="Close complaint form">×</button></div>
+        <div id="complaint-sender-fields">
+          <div class="field"><label for="complaint-sender-name">Your name</label><input id="complaint-sender-name" type="text" maxlength="80" autocomplete="name" required></div>
+        </div>
+        <div class="field"><label for="complaint-category">Category</label><select id="complaint-category" required><option value="">Select a category</option><option>Chat Misconduct</option><option>Missing Course/Note</option><option>Suspension/Block Appeal</option><option>General Complaint</option></select></div>
+        <div class="field"><label for="complaint-details">Message details</label><textarea id="complaint-details" rows="5" maxlength="2000" required placeholder="Describe the issue and any steps already taken."></textarea></div>
+        <p id="complaint-form-message" class="form-message" role="alert" aria-live="polite"></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog="complaint-dialog">Cancel</button><button class="primary-button compact-button" type="submit">Send to Owner</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="moderation-dialog" class="app-dialog moderation-dialog" aria-labelledby="moderation-dialog-title">
+      <form id="moderation-form" method="dialog" novalidate>
+        <div class="dialog-header"><div><p class="card-overline">MODERATION ACTION</p><h2 id="moderation-dialog-title">Restrict account</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog="moderation-dialog" aria-label="Close moderation form">×</button></div>
+        <p id="moderation-target" class="dialog-meta"></p>
+        <div class="field"><label for="moderation-reason">Reason (required)</label><textarea id="moderation-reason" rows="4" maxlength="300" required placeholder="Explain the academic rule or safety concern."></textarea></div>
+        <p id="moderation-form-message" class="form-message" role="alert" aria-live="polite"></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog="moderation-dialog">Cancel</button><button id="confirm-moderation" class="primary-button compact-button" type="submit">Confirm restriction</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="76b62fe7-a12c-4b7d-8721-f7df6917ecaf" data-app-host="app.netlify.com" data-account-tier="free"></script>
