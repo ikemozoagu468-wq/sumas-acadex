@@ -1,6 +1,6 @@
 import { SUPABASE_TABLES } from "./data.js";
 
-export const SUPABASE_URL = "https://czvdkcbddmxrflyttgrt.supabase.co";
+export const SUPABASE_URL = "https://zqvkeibddmxrflyttgrt.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6dmRrY2liZGRtdXhybHl0cWdyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NDYzMTksImV4cCI6MjExNDIyMjMxOX0.JXYaG8AnhIfwRIKaRhn4P1VGCm-GJv5sNKM4zV7ZQ3w";
 
 const supabaseFactory = globalThis.supabase?.createClient;
